@@ -438,6 +438,12 @@ footer strong{ color:var(--cream); }
   <p class="source-note">Sumber: World Health Organization (WHO), American Academy of Pediatrics (AAP), Ikatan Dokter Anak Indonesia (IDAI), Badan Pusat Statistik (BPS) 2023, serta studi mediasi orang tua dari Frontiers in Psychology dan Early Childhood Education Journal (Springer).</p>
 </article>
 
+<section class="next-strip">
+  <div class="container">
+    <div class="eyebrow">Baca Selanjutnya</div>
+    <a href="/cegahkecelakaan">Rumah Aman, Balita Selamat: Peran Ibu Cegah Kecelakaan &rarr;</a>
+  </div>
+</section>
 
 <footer>
   <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>

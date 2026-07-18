@@ -102,7 +102,7 @@ h1, h2, h3{
 }
 
 .article-hero h1{
-  font-size:44px;
+  font-size:40px;
   line-height:1.3;
   font-weight:600;
   color:var(--white);
@@ -161,6 +161,116 @@ h1, h2, h3{
   color:var(--purple);
 }
 
+/* SECTION HEADING with icon badge */
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:23px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin:50px 0 20px;
+  line-height:1.35;
+}
+
+.section-heading .badge{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--purple-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.section-heading .badge svg{
+  width:19px;
+  height:19px;
+}
+
+/* NUMBERED PRACTICAL LIST (with description) */
+.practical-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:0;
+  counter-reset:practical;
+}
+
+.practical-list li{
+  counter-increment:practical;
+  position:relative;
+  padding:2px 0 22px 54px;
+  border-bottom:1px solid #f1f1f1;
+  margin-bottom:22px;
+}
+
+.practical-list li:last-child{
+  border-bottom:none;
+  margin-bottom:0;
+  padding-bottom:0;
+}
+
+.practical-list li::before{
+  content:counter(practical, decimal-leading-zero);
+  position:absolute;
+  left:0;
+  top:0;
+  font-family:'Lora', serif;
+  font-style:italic;
+  font-size:19px;
+  color:var(--purple);
+}
+
+.practical-list strong{
+  display:block;
+  font-family:'Lora', serif;
+  font-size:17px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin-bottom:6px;
+}
+
+.practical-list p{
+  font-size:15.5px;
+  line-height:1.75;
+  color:#5a5a5a;
+  margin:0;
+}
+
+/* TIPS LIST */
+.tips-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:22px 26px;
+  background:#F7F4F9;
+  border-radius:18px;
+}
+
+.tips-list li{
+  position:relative;
+  padding:9px 0 9px 30px;
+  font-size:15.5px;
+  line-height:1.7;
+  color:#464646;
+}
+
+.tips-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:15px;
+  width:8px;
+  height:8px;
+  background:var(--cream);
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+
+.tips-list strong{
+  color:var(--purple-dark);
+}
+
 .inline-figure{
   margin:44px 0;
 }
@@ -191,7 +301,7 @@ h1, h2, h3{
 .pullquote p{
   font-family:'Lora', serif;
   font-style:italic;
-  font-size:26px;
+  font-size:24px;
   line-height:1.5;
   color:var(--purple);
   max-width:600px;
@@ -215,11 +325,15 @@ h1, h2, h3{
   transform:translate(-50%,-50%) rotate(45deg);
 }
 
-/* AUTHOR / CLOSING */
-.closing{
-  max-width:760px;
-  margin:0 auto;
-  padding:10px 0 80px;
+/* SOURCE NOTE */
+.source-note{
+  font-size:13px;
+  line-height:1.75;
+  color:#8a8a8a;
+  font-style:italic;
+  border-left:3px solid var(--cream);
+  padding:4px 0 4px 18px;
+  margin:10px 0 36px;
 }
 
 .tags{
@@ -268,10 +382,12 @@ footer{
 footer strong{ color:var(--cream); }
 
 @media(max-width:650px){
-  .article-hero h1{ font-size:30px; }
+  .article-hero h1{ font-size:28px; }
   .meta{ flex-wrap:wrap; gap:12px 20px; }
   .inline-figure img{ width:100%; }
   .pullquote p{ font-size:20px; }
+  .practical-list li{ padding-left:40px; }
+  .hero-image{ height:260px; }
 }
 </style>
 </head>
@@ -298,180 +414,138 @@ footer strong{ color:var(--cream); }
     </div>
   </div>
   <div class="hero-image-wrap">
-    <img src="{{ asset('images/optimalisasiperan.jpeg') }}" class="hero-image">
+    <img src="{{ asset('images/optimalisasiperan.jpeg') }}" class="hero-image" alt="Orang tua belajar bersama tentang edukasi parenting">
   </div>
 </section>
 
 <article class="article-body">
 
-    <p class="drop-cap">
-        Edukasi parenting merupakan proses pembelajaran yang membantu orang tua meningkatkan pengetahuan,
-        keterampilan, dan kepercayaan diri dalam mengasuh anak. Orang tua sebagai pendidik pertama memiliki
-        peran penting dalam mendukung tumbuh kembang anak, sehingga pemahaman tentang pola asuh yang tepat
-        menjadi bekal utama dalam menciptakan lingkungan keluarga yang sehat, aman, dan penuh kasih sayang.
-    </p>
+  <p class="drop-cap">Edukasi parenting merupakan proses pembelajaran yang membantu orang tua meningkatkan pengetahuan, keterampilan, dan kepercayaan diri dalam mengasuh anak. Orang tua sebagai pendidik pertama memiliki peran penting dalam mendukung tumbuh kembang anak, sehingga pemahaman tentang pola asuh yang tepat menjadi bekal utama dalam menciptakan lingkungan keluarga yang sehat, aman, dan penuh kasih sayang.</p>
 
-    <h2 class="section-heading">Mengapa Edukasi Parenting Penting?</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+    </span>
+    Mengapa Edukasi Parenting Penting?
+  </h2>
 
-    <p>
-        Menjadi orang tua tidak disertai dengan buku petunjuk. Setiap anak memiliki karakter, kebutuhan,
-        dan tahapan perkembangan yang berbeda. Oleh karena itu, orang tua perlu terus belajar agar mampu
-        memahami cara mendampingi anak secara tepat sesuai usianya.
-    </p>
+  <p>Menjadi orang tua tidak disertai dengan buku petunjuk. Setiap anak memiliki karakter, kebutuhan, dan tahapan perkembangan yang berbeda. Oleh karena itu, orang tua perlu terus belajar agar mampu memahami cara mendampingi anak secara tepat sesuai usianya.</p>
 
-    <p>
-        Edukasi parenting membantu orang tua memahami perkembangan fisik, emosional, sosial, dan kognitif
-        anak. Dengan pengetahuan tersebut, orang tua dapat mengambil keputusan yang lebih bijaksana dalam
-        menghadapi berbagai tantangan pengasuhan, mulai dari membangun komunikasi yang baik hingga
-        menyelesaikan konflik secara positif.
-    </p>
-    
-    <h2 class="section-heading">Manfaat Edukasi Parenting</h2>
+  <p>Edukasi parenting membantu orang tua memahami perkembangan fisik, emosional, sosial, dan kognitif anak. Dengan pengetahuan tersebut, orang tua dapat mengambil keputusan yang lebih bijaksana dalam menghadapi berbagai tantangan pengasuhan, mulai dari membangun komunikasi yang baik hingga menyelesaikan konflik secara positif.</p>
 
-    <ol class="practical-list">
-        <li>
-            <strong>Memahami kebutuhan anak sesuai tahap perkembangan</strong>
-            <p>
-                Orang tua menjadi lebih peka terhadap perubahan fisik, emosi, dan perilaku anak sehingga
-                dapat memberikan pendampingan yang sesuai dengan usianya.
-            </p>
-        </li>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c-4-2.7-8-5.6-8-9.8A4.7 4.7 0 0 1 8.6 6.6 4.9 4.9 0 0 1 12 8.2a4.9 4.9 0 0 1 3.4-1.6 4.7 4.7 0 0 1 4.6 4.6c0 4.2-4 7.1-8 9.8Z"/>
+      </svg>
+    </span>
+    Manfaat Edukasi Parenting
+  </h2>
 
-        <li>
-            <strong>Menerapkan pola asuh yang positif</strong>
-            <p>
-                Edukasi parenting membantu orang tua membangun disiplin tanpa kekerasan, memberikan
-                penghargaan yang tepat, serta menciptakan suasana keluarga yang hangat dan penuh kasih sayang.
-            </p>
-        </li>
+  <ol class="practical-list">
+    <li>
+      <strong>Memahami Kebutuhan Anak Sesuai Tahap Perkembangan</strong>
+      <p>Orang tua menjadi lebih peka terhadap perubahan fisik, emosi, dan perilaku anak sehingga dapat memberikan pendampingan yang sesuai dengan usianya.</p>
+    </li>
+    <li>
+      <strong>Menerapkan Pola Asuh yang Positif</strong>
+      <p>Edukasi parenting membantu orang tua membangun disiplin tanpa kekerasan, memberikan penghargaan yang tepat, serta menciptakan suasana keluarga yang hangat dan penuh kasih sayang.</p>
+    </li>
+    <li>
+      <strong>Meningkatkan Kepercayaan Diri Orang Tua</strong>
+      <p>Pengetahuan yang dimiliki membuat orang tua lebih yakin dalam mengambil keputusan ketika menghadapi berbagai tantangan dalam pengasuhan.</p>
+    </li>
+    <li>
+      <strong>Mempererat Hubungan Orang Tua dan Anak</strong>
+      <p>Komunikasi yang terbuka dan hubungan emosional yang baik membuat anak merasa aman untuk bercerita, bertanya, maupun menyampaikan perasaannya.</p>
+    </li>
+    <li>
+      <strong>Mendukung Tumbuh Kembang Anak Secara Optimal</strong>
+      <p>Anak yang tumbuh dalam lingkungan pengasuhan yang positif cenderung memiliki perkembangan sosial, emosional, akademik, dan karakter yang lebih baik.</p>
+    </li>
+  </ol>
 
-        <li>
-            <strong>Meningkatkan kepercayaan diri orang tua</strong>
-            <p>
-                Pengetahuan yang dimiliki membuat orang tua lebih yakin dalam mengambil keputusan ketika
-                menghadapi berbagai tantangan dalam pengasuhan.
-            </p>
-        </li>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+        <path d="M10 8.5h4M10 11h4M10 13.5h2.5"/>
+      </svg>
+    </span>
+    Bentuk Edukasi Parenting
+  </h2>
 
-        <li>
-            <strong>Mempererat hubungan orang tua dan anak</strong>
-            <p>
-                Komunikasi yang terbuka dan hubungan emosional yang baik membuat anak merasa aman untuk
-                bercerita, bertanya, maupun menyampaikan perasaannya.
-            </p>
-        </li>
+  <ul class="tips-list">
+    <li><strong>Seminar dan penyuluhan</strong> yang diselenggarakan oleh sekolah, puskesmas, posyandu, maupun komunitas parenting.</li>
+    <li><strong>Kelas parenting</strong> yang membahas pola asuh sesuai tahap usia anak dan berbagai tantangan pengasuhan sehari-hari.</li>
+    <li><strong>Media digital</strong> seperti webinar, website edukasi, aplikasi parenting, podcast, maupun media sosial dari sumber yang terpercaya.</li>
+    <li><strong>Buku dan artikel ilmiah</strong> yang membahas perkembangan anak serta strategi pengasuhan berbasis penelitian.</li>
+  </ul>
 
-        <li>
-            <strong>Mendukung tumbuh kembang anak secara optimal</strong>
-            <p>
-                Anak yang tumbuh dalam lingkungan pengasuhan yang positif cenderung memiliki perkembangan
-                sosial, emosional, akademik, dan karakter yang lebih baik.
-            </p>
-        </li>
-    </ol>
+  <div class="pullquote">
+    <div class="mark"></div>
+    <p>&ldquo;Orang tua yang terus belajar akan lebih siap membimbing anak menghadapi perubahan zaman dan tantangan kehidupan.&rdquo;</p>
+  </div>
 
-    <h2 class="section-heading">Bentuk Edukasi Parenting</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 4 6.5v5.2c0 4.6 3.2 8.4 8 9.3 4.8-.9 8-4.7 8-9.3V6.5Z"/>
+        <path d="M9.2 12.3 11 14l3.8-4"/>
+      </svg>
+    </span>
+    Tantangan dan Solusi
+  </h2>
 
-    <ul class="tips-list">
-        <li>
-            <strong>Seminar dan penyuluhan</strong> yang diselenggarakan oleh sekolah, puskesmas,
-            posyandu, maupun komunitas parenting.
-        </li>
+  <ol class="practical-list">
+    <li>
+      <strong>Kesibukan Bekerja</strong>
+      <p>Luangkan waktu mengikuti webinar, membaca artikel, atau mendengarkan podcast parenting yang dapat diakses kapan saja.</p>
+    </li>
+    <li>
+      <strong>Keterbatasan Akses Informasi</strong>
+      <p>Pilih sumber edukasi dari tenaga profesional, lembaga kesehatan, sekolah, atau instansi pemerintah yang terpercaya.</p>
+    </li>
+    <li>
+      <strong>Perbedaan Pola Asuh dalam Keluarga</strong>
+      <p>Bangun komunikasi yang baik antaranggota keluarga agar memiliki tujuan pengasuhan yang sama demi kepentingan terbaik bagi anak.</p>
+    </li>
+    <li>
+      <strong>Kesulitan Menerapkan Ilmu yang Diperoleh</strong>
+      <p>Terapkan perubahan secara bertahap dan konsisten. Tidak perlu langsung sempurna, yang terpenting adalah terus belajar dan memperbaiki pola pengasuhan.</p>
+    </li>
+  </ol>
 
-        <li>
-            <strong>Kelas parenting</strong> yang membahas pola asuh sesuai tahap usia anak dan berbagai
-            tantangan pengasuhan sehari-hari.
-        </li>
+  <div class="pullquote">
+    <div class="mark"></div>
+    <p>&ldquo;Edukasi parenting adalah investasi jangka panjang bagi keluarga. Orang tua yang terus belajar akan lebih siap mendampingi anak tumbuh menjadi pribadi yang sehat, mandiri, dan berkarakter.&rdquo;</p>
+  </div>
 
-        <li>
-            <strong>Media digital</strong> seperti webinar, website edukasi, aplikasi parenting,
-            podcast, maupun media sosial dari sumber yang terpercaya.
-        </li>
+  <div class="tags">
+    <span class="tag">Parenting</span>
+    <span class="tag">Pola Asuh</span>
+    <span class="tag">Keluarga</span>
+    <span class="tag">Edukasi Orang Tua</span>
+  </div>
 
-        <li>
-            <strong>Buku dan artikel ilmiah</strong> yang membahas perkembangan anak serta strategi
-            pengasuhan berbasis penelitian.
-        </li>
-    </ul>
-
-    <div class="pullquote">
-        <div class="mark"></div>
-        <p>
-            "Orang tua yang terus belajar akan lebih siap membimbing anak menghadapi perubahan zaman dan
-            tantangan kehidupan."
-        </p>
-    </div>
-
-    <h2 class="section-heading">Tantangan dan Solusi</h2>
-
-    <ol class="practical-list">
-        <li>
-            <strong>Kesibukan bekerja</strong>
-            <p>
-                Luangkan waktu mengikuti webinar, membaca artikel, atau mendengarkan podcast parenting yang
-                dapat diakses kapan saja.
-            </p>
-        </li>
-
-        <li>
-            <strong>Keterbatasan akses informasi</strong>
-            <p>
-                Pilih sumber edukasi dari tenaga profesional, lembaga kesehatan, sekolah, atau instansi
-                pemerintah yang terpercaya.
-            </p>
-        </li>
-
-        <li>
-            <strong>Perbedaan pola asuh dalam keluarga</strong>
-            <p>
-                Bangun komunikasi yang baik antaranggota keluarga agar memiliki tujuan pengasuhan yang sama
-                demi kepentingan terbaik bagi anak.
-            </p>
-        </li>
-
-        <li>
-            <strong>Kesulitan menerapkan ilmu yang diperoleh</strong>
-            <p>
-                Terapkan perubahan secara bertahap dan konsisten. Tidak perlu langsung sempurna, yang
-                terpenting adalah terus belajar dan memperbaiki pola pengasuhan.
-            </p>
-        </li>
-    </ol>
-
-    <div class="pullquote">
-        <div class="mark"></div>
-        <p>
-            "Edukasi parenting adalah investasi jangka panjang bagi keluarga. Orang tua yang terus belajar
-            akan lebih siap mendampingi anak tumbuh menjadi pribadi yang sehat, mandiri, dan berkarakter."
-        </p>
-    </div>
-
-    <div class="tags">
-        <span class="tag">Parenting</span>
-        <span class="tag">Pola Asuh</span>
-        <span class="tag">Keluarga</span>
-        <span class="tag">Edukasi Orang Tua</span>
-    </div>
-
-    <p class="source-note">
-        Edukasi parenting dapat diperoleh melalui berbagai sumber terpercaya seperti Kementerian Kesehatan
-        RI, Ikatan Dokter Anak Indonesia (IDAI), Badan Kependudukan dan Keluarga Berencana Nasional (BKKBN),
-        serta berbagai program pendidikan keluarga yang diselenggarakan oleh sekolah, puskesmas, dan
-        komunitas parenting.
-    </p>
+  <p class="source-note">Edukasi parenting dapat diperoleh melalui berbagai sumber terpercaya seperti Kementerian Kesehatan RI, Ikatan Dokter Anak Indonesia (IDAI), Badan Kependudukan dan Keluarga Berencana Nasional (BKKBN), serta berbagai program pendidikan keluarga yang diselenggarakan oleh sekolah, puskesmas, dan komunitas parenting.</p>
 
 </article>
 
 <section class="next-strip">
-    <div class="container">
-        <div class="eyebrow">Baca Selanjutnya</div>
-        <a href="/deteksirisiko">
-            Peran Orang Tua dalam Deteksi dan Pencegahan Risiko pada Anak &rarr;
-        </a>
-    </div>
+  <div class="container">
+    <div class="eyebrow">Baca Selanjutnya</div>
+    <a href="/deteksirisiko">Peran Orang Tua dalam Deteksi dan Pencegahan Risiko pada Anak &rarr;</a>
+  </div>
 </section>
 
 <footer>
-    <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>
-    Edukasi Parenting &middot; Orang Tua Cerdas, Anak Tumbuh Berkualitas
+  <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>
+  Edukasi Parenting &middot; Orang Tua Cerdas, Anak Tumbuh Berkualitas
 </footer>
+
+</body>
+</html>

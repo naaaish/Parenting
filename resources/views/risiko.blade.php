@@ -102,7 +102,7 @@ h1, h2, h3{
 }
 
 .article-hero h1{
-  font-size:44px;
+  font-size:42px;
   line-height:1.3;
   font-weight:600;
   color:var(--white);
@@ -161,6 +161,116 @@ h1, h2, h3{
   color:var(--purple);
 }
 
+/* SECTION HEADING with icon badge */
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:23px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin:50px 0 20px;
+  line-height:1.35;
+}
+
+.section-heading .badge{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--purple-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.section-heading .badge svg{
+  width:19px;
+  height:19px;
+}
+
+/* NUMBERED PRACTICAL LIST (with description) */
+.practical-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:0;
+  counter-reset:practical;
+}
+
+.practical-list li{
+  counter-increment:practical;
+  position:relative;
+  padding:2px 0 22px 54px;
+  border-bottom:1px solid #f1f1f1;
+  margin-bottom:22px;
+}
+
+.practical-list li:last-child{
+  border-bottom:none;
+  margin-bottom:0;
+  padding-bottom:0;
+}
+
+.practical-list li::before{
+  content:counter(practical, decimal-leading-zero);
+  position:absolute;
+  left:0;
+  top:0;
+  font-family:'Lora', serif;
+  font-style:italic;
+  font-size:19px;
+  color:var(--purple);
+}
+
+.practical-list strong{
+  display:block;
+  font-family:'Lora', serif;
+  font-size:17px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin-bottom:6px;
+}
+
+.practical-list p{
+  font-size:15.5px;
+  line-height:1.75;
+  color:#5a5a5a;
+  margin:0;
+}
+
+/* CHECKMARK TIPS LIST */
+.tips-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:22px 26px;
+  background:#F7F4F9;
+  border-radius:18px;
+}
+
+.tips-list li{
+  position:relative;
+  padding:9px 0 9px 30px;
+  font-size:15.5px;
+  line-height:1.7;
+  color:#464646;
+}
+
+.tips-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:15px;
+  width:8px;
+  height:8px;
+  background:var(--cream);
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+
+.tips-list strong{
+  color:var(--purple-dark);
+}
+
 .inline-figure{
   margin:44px 0;
 }
@@ -191,7 +301,7 @@ h1, h2, h3{
 .pullquote p{
   font-family:'Lora', serif;
   font-style:italic;
-  font-size:26px;
+  font-size:24px;
   line-height:1.5;
   color:var(--purple);
   max-width:600px;
@@ -215,11 +325,15 @@ h1, h2, h3{
   transform:translate(-50%,-50%) rotate(45deg);
 }
 
-/* AUTHOR / CLOSING */
-.closing{
-  max-width:760px;
-  margin:0 auto;
-  padding:10px 0 80px;
+/* SOURCE NOTE */
+.source-note{
+  font-size:13px;
+  line-height:1.75;
+  color:#8a8a8a;
+  font-style:italic;
+  border-left:3px solid var(--cream);
+  padding:4px 0 4px 18px;
+  margin:10px 0 36px;
 }
 
 .tags{
@@ -268,10 +382,12 @@ footer{
 footer strong{ color:var(--cream); }
 
 @media(max-width:650px){
-  .article-hero h1{ font-size:30px; }
+  .article-hero h1{ font-size:28px; }
   .meta{ flex-wrap:wrap; gap:12px 20px; }
   .inline-figure img{ width:100%; }
   .pullquote p{ font-size:20px; }
+  .practical-list li{ padding-left:40px; }
+  .hero-image{ height:260px; }
 }
 </style>
 </head>
@@ -298,158 +414,172 @@ footer strong{ color:var(--cream); }
     </div>
   </div>
   <div class="hero-image-wrap">
-    <img src="{{ asset('images/risiko.jpeg') }}" class="hero-image">
+    <img src="{{ asset('images/risiko.jpeg') }}" class="hero-image" alt="Orang tua memperhatikan tumbuh kembang anak">
   </div>
 </section>
+
 <article class="article-body">
 
-<p class="drop-cap">
-Anak merupakan amanah sekaligus generasi penerus yang perlu dijaga, dilindungi, dan diarahkan tumbuh secara optimal...
-</p>
+  <p class="drop-cap">Anak merupakan amanah sekaligus generasi penerus yang perlu dijaga, dilindungi, dan diarahkan agar tumbuh secara optimal, baik dari sisi fisik, psikologis, maupun sosial. Namun dalam proses tumbuh kembangnya, anak tidak lepas dari berbagai risiko yang dapat mengganggu perkembangannya. Di sinilah peran orang tua menjadi sangat menentukan, sebab merekalah pihak yang paling mungkin mengenali tanda bahaya sejak dini, sebelum risiko tersebut berkembang menjadi masalah yang lebih serius.</p>
 
-<h2 class="section-heading">
-Apa yang Dimaksud Deteksi dan Pencegahan Risiko?
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 4 6.5v5.2c0 4.6 3.2 8.4 8 9.3 4.8-.9 8-4.7 8-9.3V6.5Z"/>
+        <path d="M9.2 12.3 11 14l3.8-4"/>
+      </svg>
+    </span>
+    Apa yang Dimaksud Deteksi dan Pencegahan Risiko?
+  </h2>
 
-<p>
-Deteksi risiko pada anak adalah proses mengenali tanda-tanda awal...
-</p>
+  <p>Deteksi risiko pada anak adalah proses mengenali tanda-tanda awal yang mengindikasikan adanya gangguan atau ancaman terhadap kesehatan, tumbuh kembang, maupun keselamatan anak. Tanda ini bisa muncul dalam bentuk perubahan perilaku, kondisi fisik, maupun kondisi lingkungan di sekitar anak, dan seringkali baru terlihat jelas apabila orang tua benar-benar memperhatikan keseharian anak dengan saksama.</p>
 
-<p>
-Sementara itu, pencegahan risiko merupakan serangkaian upaya...
-</p>
+  <p>Sementara itu, pencegahan risiko merupakan serangkaian upaya yang dilakukan lebih awal untuk menghindari atau mengurangi kemungkinan anak mengalami gangguan tersebut. Upaya ini mencakup langkah-langkah praktis sehari-hari, mulai dari komunikasi yang terbuka, pemenuhan kebutuhan dasar, hingga pengawasan terhadap lingkungan dan aktivitas anak.</p>
 
-<h2 class="section-heading">
-Mengapa Peran Orang Tua Sangat Penting?
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c-4-2.7-8-5.6-8-9.8A4.7 4.7 0 0 1 8.6 6.6 4.9 4.9 0 0 1 12 8.2a4.9 4.9 0 0 1 3.4-1.6 4.7 4.7 0 0 1 4.6 4.6c0 4.2-4 7.1-8 9.8Z"/>
+      </svg>
+    </span>
+    Mengapa Peran Orang Tua Sangat Penting?
+  </h2>
 
-<p>
-Orang tua merupakan orang yang paling dekat dengan anak sehingga memiliki kesempatan terbesar...
-</p>
+  <p>Orang tua merupakan orang yang paling dekat dengan anak sehingga memiliki kesempatan terbesar untuk mengenali perubahan sekecil apa pun, baik dari cara anak berbicara, bermain, maupun bersikap. Kedekatan inilah yang membuat orang tua menjadi lini pertama dalam melindungi anak, jauh sebelum pihak lain seperti guru, tenaga kesehatan, atau lingkungan sosial sempat menyadarinya. Semakin peka dan responsif orang tua, semakin cepat pula risiko dapat ditangani sebelum berdampak lebih jauh pada tumbuh kembang anak.</p>
 
-<h2 class="section-heading">
-Jenis Risiko yang Dapat Dialami Anak
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20v-3"/>
+      </svg>
+    </span>
+    Jenis Risiko yang Dapat Dialami Anak
+  </h2>
 
-<ol class="practical-list">
+  <ol class="practical-list">
     <li>
-        <strong>Risiko kesehatan fisik</strong>
-        <p>Meliputi gizi buruk, penyakit, kurang tidur, kurang imunisasi, hingga kebersihan yang kurang terjaga.</p>
+      <strong>Risiko Kesehatan Fisik</strong>
+      <p>Meliputi gizi buruk, penyakit, kurang tidur, kurang imunisasi, hingga kebersihan yang kurang terjaga.</p>
     </li>
-
     <li>
-        <strong>Risiko tumbuh kembang</strong>
-        <p>Seperti keterlambatan bicara, hambatan motorik, kesulitan bersosialisasi, dan gangguan konsentrasi.</p>
+      <strong>Risiko Tumbuh Kembang</strong>
+      <p>Seperti keterlambatan bicara, hambatan motorik, kesulitan bersosialisasi, dan gangguan konsentrasi.</p>
     </li>
-
     <li>
-        <strong>Risiko psikologis dan emosional</strong>
-        <p>Misalnya stres, kecemasan, trauma, depresi, atau rendah diri akibat lingkungan yang tidak mendukung.</p>
+      <strong>Risiko Psikologis dan Emosional</strong>
+      <p>Misalnya stres, kecemasan, trauma, depresi, atau rendah diri akibat lingkungan yang tidak mendukung.</p>
     </li>
-
     <li>
-        <strong>Risiko sosial</strong>
-        <p>Bullying, diskriminasi, penelantaran, maupun pergaulan negatif.</p>
+      <strong>Risiko Sosial</strong>
+      <p>Bullying, diskriminasi, penelantaran, maupun pergaulan negatif.</p>
     </li>
-
     <li>
-        <strong>Risiko digital</strong>
-        <p>Paparan konten negatif, kecanduan gadget, cyberbullying, hingga penipuan online.</p>
+      <strong>Risiko Digital</strong>
+      <p>Paparan konten negatif, kecanduan gadget, cyberbullying, hingga penipuan online.</p>
     </li>
-</ol>
+  </ol>
 
-<h2 class="section-heading">
-Bagaimana Melakukan Deteksi Dini?
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+    </span>
+    Bagaimana Melakukan Deteksi Dini?
+  </h2>
 
-<ul class="tips-list">
+  <ul class="tips-list">
     <li><strong>Amati perubahan perilaku</strong> seperti anak menjadi pendiam, mudah marah, atau kehilangan minat bermain.</li>
-
     <li><strong>Perhatikan kondisi fisik</strong> seperti luka yang tidak jelas penyebabnya, perubahan berat badan, atau gangguan tidur.</li>
-
     <li><strong>Pantau perkembangan sesuai usia</strong> agar keterlambatan dapat dikenali sejak dini.</li>
-
     <li><strong>Dengarkan cerita anak</strong> dengan penuh perhatian tanpa langsung menghakimi.</li>
-
     <li><strong>Kenali lingkungan anak</strong> baik di sekolah, rumah, maupun dunia digital.</li>
-</ul>
+  </ul>
 
-<div class="pullquote">
+  <div class="pullquote">
     <div class="mark"></div>
-    <p>
-        "Semakin dini risiko dikenali, semakin besar peluang anak memperoleh perlindungan dan penanganan yang tepat."
-    </p>
-</div>
+    <p>&ldquo;Semakin dini risiko dikenali, semakin besar peluang anak memperoleh perlindungan dan penanganan yang tepat.&rdquo;</p>
+  </div>
 
-<h2 class="section-heading">
-Langkah Pencegahan yang Dapat Dilakukan Orang Tua
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+        <path d="M4 21c1.5-3.5 4.5-5.5 8-5.5s6.5 2 8 5.5"/>
+      </svg>
+    </span>
+    Langkah Pencegahan yang Dapat Dilakukan Orang Tua
+  </h2>
 
-<ol class="practical-list">
+  <ol class="practical-list">
     <li>
-        <strong>Membangun komunikasi yang terbuka</strong>
-        <p>Biarkan anak merasa aman untuk bercerita tanpa takut dimarahi.</p>
+      <strong>Membangun Komunikasi yang Terbuka</strong>
+      <p>Biarkan anak merasa aman untuk bercerita tanpa takut dimarahi.</p>
     </li>
-
     <li>
-        <strong>Memberikan kasih sayang dan perhatian</strong>
-        <p>Pelukan, pujian, dan waktu bersama membantu membangun rasa aman.</p>
+      <strong>Memberikan Kasih Sayang dan Perhatian</strong>
+      <p>Pelukan, pujian, dan waktu bersama membantu membangun rasa aman.</p>
     </li>
-
     <li>
-        <strong>Menetapkan aturan yang jelas</strong>
-        <p>Aturan mengenai gadget, pergaulan, belajar, dan tidur perlu diterapkan secara konsisten.</p>
+      <strong>Menetapkan Aturan yang Jelas</strong>
+      <p>Aturan mengenai gadget, pergaulan, belajar, dan tidur perlu diterapkan secara konsisten.</p>
     </li>
-
     <li>
-        <strong>Menjaga kesehatan fisik anak</strong>
-        <p>Pastikan kebutuhan gizi, olahraga, istirahat, dan imunisasi terpenuhi.</p>
+      <strong>Menjaga Kesehatan Fisik Anak</strong>
+      <p>Pastikan kebutuhan gizi, olahraga, istirahat, dan imunisasi terpenuhi.</p>
     </li>
-
     <li>
-        <strong>Mengawasi penggunaan teknologi</strong>
-        <p>Dampingi anak saat menggunakan internet dan batasi screen time sesuai usia.</p>
+      <strong>Mengawasi Penggunaan Teknologi</strong>
+      <p>Dampingi anak saat menggunakan internet dan batasi screen time sesuai usia.</p>
     </li>
-
     <li>
-        <strong>Bekerja sama dengan sekolah dan tenaga profesional</strong>
-        <p>Segera berkonsultasi apabila ditemukan tanda-tanda yang mengkhawatirkan.</p>
+      <strong>Bekerja Sama dengan Sekolah dan Tenaga Profesional</strong>
+      <p>Segera berkonsultasi apabila ditemukan tanda-tanda yang mengkhawatirkan.</p>
     </li>
-</ol>
+  </ol>
 
-<h2 class="section-heading">
-Kapan Orang Tua Perlu Waspada?
-</h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 9v4M12 17h.01"/>
+        <path d="M10.3 3.9 2.7 17.1a1.8 1.8 0 0 0 1.55 2.7h15.5a1.8 1.8 0 0 0 1.55-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/>
+      </svg>
+    </span>
+    Kapan Orang Tua Perlu Waspada?
+  </h2>
 
-<ul class="tips-list">
+  <ul class="tips-list">
     <li>Perubahan perilaku yang sangat drastis.</li>
     <li>Anak sering takut tanpa alasan yang jelas.</li>
     <li>Gangguan tidur atau mimpi buruk berkepanjangan.</li>
     <li>Menolak sekolah terus-menerus.</li>
     <li>Luka atau tanda kekerasan yang tidak dapat dijelaskan.</li>
     <li>Prestasi menurun secara tiba-tiba.</li>
-</ul>
+  </ul>
 
-<div class="pullquote">
+  <div class="pullquote">
     <div class="mark"></div>
-    <p>
-        "Perlindungan terbaik bagi anak dimulai dari perhatian, komunikasi, dan kepekaan orang tua setiap hari."
-    </p>
-</div>
+    <p>&ldquo;Perlindungan terbaik bagi anak dimulai dari perhatian, komunikasi, dan kepekaan orang tua setiap hari.&rdquo;</p>
+  </div>
 
-<div class="tags">
+  <div class="tags">
     <span class="tag">Parenting</span>
     <span class="tag">Deteksi Dini</span>
     <span class="tag">Perlindungan Anak</span>
     <span class="tag">Pencegahan Risiko</span>
-</div>
+  </div>
 
-<p class="source-note">
-Dasar Hukum: Pasal 26 Undang-Undang Nomor 35 Tahun 2014 tentang Perlindungan Anak. Orang tua berkewajiban mengasuh, memelihara, mendidik, melindungi, dan menumbuhkembangkan anak sesuai kemampuan, bakat, serta minatnya.
-</p>
+  <p class="source-note">Dasar Hukum: Pasal 26 Undang-Undang Nomor 35 Tahun 2014 tentang Perlindungan Anak. Orang tua berkewajiban mengasuh, memelihara, mendidik, melindungi, dan menumbuhkembangkan anak sesuai kemampuan, bakat, serta minatnya.</p>
 
 </article>
 
+<section class="next-strip">
+  <div class="container">
+    <div class="eyebrow">Baca Selanjutnya</div>
+    <a href="/screentime">Screen Time Anak: Peran Orang Tua sebagai Filter dalam Dunia Digital &rarr;</a>
+  </div>
+</section>
 
 <footer>
   <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>

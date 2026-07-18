@@ -102,7 +102,7 @@ h1, h2, h3{
 }
 
 .article-hero h1{
-  font-size:44px;
+  font-size:42px;
   line-height:1.3;
   font-weight:600;
   color:var(--white);
@@ -161,6 +161,116 @@ h1, h2, h3{
   color:var(--purple);
 }
 
+/* SECTION HEADING with icon badge */
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:23px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin:50px 0 20px;
+  line-height:1.35;
+}
+
+.section-heading .badge{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--purple-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.section-heading .badge svg{
+  width:19px;
+  height:19px;
+}
+
+/* NUMBERED PRACTICAL LIST (with description) */
+.practical-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:0;
+  counter-reset:practical;
+}
+
+.practical-list li{
+  counter-increment:practical;
+  position:relative;
+  padding:2px 0 22px 54px;
+  border-bottom:1px solid #f1f1f1;
+  margin-bottom:22px;
+}
+
+.practical-list li:last-child{
+  border-bottom:none;
+  margin-bottom:0;
+  padding-bottom:0;
+}
+
+.practical-list li::before{
+  content:counter(practical, decimal-leading-zero);
+  position:absolute;
+  left:0;
+  top:0;
+  font-family:'Lora', serif;
+  font-style:italic;
+  font-size:19px;
+  color:var(--purple);
+}
+
+.practical-list strong{
+  display:block;
+  font-family:'Lora', serif;
+  font-size:17px;
+  font-weight:600;
+  color:var(--purple-dark);
+  margin-bottom:6px;
+}
+
+.practical-list p{
+  font-size:15.5px;
+  line-height:1.75;
+  color:#5a5a5a;
+  margin:0;
+}
+
+/* CHECKMARK TIPS LIST */
+.tips-list{
+  list-style:none;
+  margin:0 0 36px;
+  padding:22px 26px;
+  background:#F7F4F9;
+  border-radius:18px;
+}
+
+.tips-list li{
+  position:relative;
+  padding:9px 0 9px 30px;
+  font-size:15.5px;
+  line-height:1.7;
+  color:#464646;
+}
+
+.tips-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:15px;
+  width:8px;
+  height:8px;
+  background:var(--cream);
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+
+.tips-list strong{
+  color:var(--purple-dark);
+}
+
 .inline-figure{
   margin:44px 0;
 }
@@ -191,7 +301,7 @@ h1, h2, h3{
 .pullquote p{
   font-family:'Lora', serif;
   font-style:italic;
-  font-size:26px;
+  font-size:24px;
   line-height:1.5;
   color:var(--purple);
   max-width:600px;
@@ -215,11 +325,15 @@ h1, h2, h3{
   transform:translate(-50%,-50%) rotate(45deg);
 }
 
-/* AUTHOR / CLOSING */
-.closing{
-  max-width:760px;
-  margin:0 auto;
-  padding:10px 0 80px;
+/* SOURCE NOTE */
+.source-note{
+  font-size:13px;
+  line-height:1.75;
+  color:#8a8a8a;
+  font-style:italic;
+  border-left:3px solid var(--cream);
+  padding:4px 0 4px 18px;
+  margin:10px 0 36px;
 }
 
 .tags{
@@ -268,10 +382,12 @@ footer{
 footer strong{ color:var(--cream); }
 
 @media(max-width:650px){
-  .article-hero h1{ font-size:30px; }
+  .article-hero h1{ font-size:28px; }
   .meta{ flex-wrap:wrap; gap:12px 20px; }
   .inline-figure img{ width:100%; }
   .pullquote p{ font-size:20px; }
+  .practical-list li{ padding-left:40px; }
+  .hero-image{ height:260px; }
 }
 </style>
 </head>
@@ -281,12 +397,7 @@ footer strong{ color:var(--cream); }
 <div class="nav">
   <div class="container nav-inner">
     <div class="brand">
-        <div class="icon-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 21c-4-2.7-8-5.6-8-9.8A4.7 4.7 0 0 1 8.6 6.6 4.9 4.9 0 0 1 12 8.2a4.9 4.9 0 0 1 3.4-1.6 4.7 4.7 0 0 1 4.6 4.6c0 4.2-4 7.1-8 9.8Z"/>
-            <path d="M9 11.2c.6.7 1.6 1.1 3 1.1s2.4-.4 3-1.1"/>
-          </svg>
-        </div>
+      <img src="logo.png" alt="Logo">
       <span>Orang Tua Cerdas</span>
     </div>
     <a href="/" class="back-link">&larr; Kembali ke Beranda</a>
@@ -303,161 +414,130 @@ footer strong{ color:var(--cream); }
     </div>
   </div>
   <div class="hero-image-wrap">
-    <img src="{{ asset('images/cegahkecelakaan.jpeg') }}"  class="hero-image">
+    <img src="{{ asset('images/cegahkecelakaan.jpeg') }}" class="hero-image" alt="Ibu mengawasi balita bermain di rumah">
   </div>
 </section>
 
 <article class="article-body">
 
-    <p class="drop-cap">
-        Jatuh merupakan salah satu penyebab kecelakaan yang paling sering dialami balita di rumah.
-        Pada masa ini anak memiliki rasa ingin tahu yang tinggi, namun belum mampu memahami bahaya
-        di sekitarnya. Oleh karena itu, peran orang tua, terutama ibu sebagai pendamping utama,
-        sangat penting dalam menciptakan lingkungan yang aman sekaligus mengawasi setiap aktivitas
-        anak agar risiko kecelakaan dapat diminimalkan.
-    </p>
+  <p class="drop-cap">Jatuh merupakan salah satu penyebab kecelakaan yang paling sering dialami balita di rumah. Pada masa ini anak memiliki rasa ingin tahu yang tinggi, namun belum mampu memahami bahaya di sekitarnya. Oleh karena itu, peran orang tua, terutama ibu sebagai pendamping utama, sangat penting dalam menciptakan lingkungan yang aman sekaligus mengawasi setiap aktivitas anak agar risiko kecelakaan dapat diminimalkan.</p>
 
-    <h2 class="section-heading">
-        Mengapa Balita Mudah Mengalami Kecelakaan Jatuh?
-    </h2>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+    </span>
+    Mengapa Balita Mudah Mengalami Kecelakaan Jatuh?
+  </h2>
 
-    <p>
-        Balita sedang berada pada tahap perkembangan motorik yang sangat pesat. Mereka mulai belajar
-        merangkak, berdiri, berjalan, hingga berlari tanpa memahami berbagai risiko yang ada di
-        sekitarnya. Kondisi inilah yang membuat anak lebih mudah mengalami jatuh apabila tidak
-        mendapatkan pengawasan dan perlindungan yang memadai.
-    </p>
+  <p>Balita sedang berada pada tahap perkembangan motorik yang sangat pesat. Mereka mulai belajar merangkak, berdiri, berjalan, hingga berlari tanpa memahami berbagai risiko yang ada di sekitarnya. Kondisi inilah yang membuat anak lebih mudah mengalami jatuh apabila tidak mendapatkan pengawasan dan perlindungan yang memadai.</p>
 
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 9v4M12 17h.01"/>
+        <path d="M10.3 3.9 2.7 17.1a1.8 1.8 0 0 0 1.55 2.7h15.5a1.8 1.8 0 0 0 1.55-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/>
+      </svg>
+    </span>
+    Faktor yang Menyebabkan Anak Berisiko Jatuh
+  </h2>
 
-    <h2 class="section-heading">
-        Faktor yang Menyebabkan Anak Berisiko Jatuh
-    </h2>
+  <ol class="practical-list">
+    <li>
+      <strong>Kurangnya Pengawasan</strong>
+      <p>Anak yang bermain tanpa pendampingan lebih berisiko mengalami kecelakaan, terutama ketika berada di halaman, tangga, kamar mandi, atau area yang memiliki potensi bahaya.</p>
+    </li>
+    <li>
+      <strong>Lingkungan yang Tidak Aman</strong>
+      <p>Lantai licin, tangga tanpa pagar pengaman, sudut meja yang tajam, maupun mainan yang rusak dapat meningkatkan risiko anak terjatuh.</p>
+    </li>
+    <li>
+      <strong>Perkembangan Motorik Anak</strong>
+      <p>Anak yang baru belajar berjalan atau berlari masih belum memiliki keseimbangan tubuh yang sempurna sehingga lebih mudah kehilangan keseimbangan saat bergerak.</p>
+    </li>
+  </ol>
 
-    <ol class="practical-list">
-        <li>
-            <strong>Kurangnya pengawasan</strong>
-            <p>
-                Anak yang bermain tanpa pendampingan lebih berisiko mengalami kecelakaan,
-                terutama ketika berada di halaman, tangga, kamar mandi, atau area yang
-                memiliki potensi bahaya.
-            </p>
-        </li>
+  <div class="pullquote">
+    <div class="mark"></div>
+    <p>&ldquo;Rumah yang aman bukan hanya bebas dari bahaya, tetapi juga memberikan ruang bagi anak untuk belajar dan bermain dengan nyaman.&rdquo;</p>
+  </div>
 
-        <li>
-            <strong>Lingkungan yang tidak aman</strong>
-            <p>
-                Lantai licin, tangga tanpa pagar pengaman, sudut meja yang tajam,
-                maupun mainan yang rusak dapat meningkatkan risiko anak terjatuh.
-            </p>
-        </li>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+        <path d="M4 21c1.5-3.5 4.5-5.5 8-5.5s6.5 2 8 5.5"/>
+      </svg>
+    </span>
+    Langkah Pencegahan yang Dapat Dilakukan Orang Tua
+  </h2>
 
-        <li>
-            <strong>Perkembangan motorik anak</strong>
-            <p>
-                Anak yang baru belajar berjalan atau berlari masih belum memiliki
-                keseimbangan tubuh yang sempurna sehingga lebih mudah kehilangan
-                keseimbangan saat bergerak.
-            </p>
-        </li>
-    </ol>
+  <ol class="practical-list">
+    <li>
+      <strong>Selalu Awasi Anak Saat Bermain</strong>
+      <p>Dampingi anak ketika bermain, terutama di area yang memiliki tangga, kolam, atau permukaan yang licin.</p>
+    </li>
+    <li>
+      <strong>Ciptakan Lingkungan Rumah yang Aman</strong>
+      <p>Rapikan benda-benda yang berbahaya, gunakan alas anti licin, pasang pagar pengaman pada tangga, dan pastikan mainan dalam kondisi baik.</p>
+    </li>
+    <li>
+      <strong>Dampingi Anak yang Sedang Belajar Berjalan</strong>
+      <p>Berikan bantuan dan dukungan saat anak belajar berjalan agar keseimbangannya berkembang dengan baik serta terhindar dari cedera.</p>
+    </li>
+    <li>
+      <strong>Ajarkan Perilaku Aman Sejak Dini</strong>
+      <p>Biasakan anak memahami aturan sederhana seperti tidak memanjat meja, kursi, atau tempat yang tidak stabil, serta berhati-hati saat berlari di dalam rumah.</p>
+    </li>
+  </ol>
 
-    <div class="pullquote">
-        <div class="mark"></div>
-        <p>
-            "Rumah yang aman bukan hanya bebas dari bahaya, tetapi juga memberikan ruang
-            bagi anak untuk belajar dan bermain dengan nyaman."
-        </p>
-    </div>
+  <h2 class="section-heading">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF4B1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 4 6.5v5.2c0 4.6 3.2 8.4 8 9.3 4.8-.9 8-4.7 8-9.3V6.5Z"/>
+        <path d="M9.2 12.3 11 14l3.8-4"/>
+      </svg>
+    </span>
+    Tips Sederhana untuk Orang Tua
+  </h2>
 
-    <h2 class="section-heading">
-        Langkah Pencegahan yang Dapat Dilakukan Orang Tua
-    </h2>
+  <ul class="tips-list">
+    <li><strong>Gunakan alas kaki anti licin</strong> ketika lantai rumah mudah basah.</li>
+    <li><strong>Simpan benda berbahaya</strong> di tempat yang tidak dapat dijangkau anak.</li>
+    <li><strong>Pastikan pencahayaan rumah cukup</strong> agar anak dapat melihat lingkungan dengan jelas.</li>
+    <li><strong>Lakukan pemeriksaan rumah secara berkala</strong> untuk memastikan tidak ada potensi bahaya.</li>
+    <li><strong>Jangan meninggalkan balita sendirian</strong> di tempat tidur, sofa, atau meja ganti bayi.</li>
+  </ul>
 
-    <ol class="practical-list">
-        <li>
-            <strong>Selalu awasi anak saat bermain</strong>
-            <p>
-                Dampingi anak ketika bermain, terutama di area yang memiliki tangga,
-                kolam, atau permukaan yang licin.
-            </p>
-        </li>
+  <div class="pullquote">
+    <div class="mark"></div>
+    <p>&ldquo;Sebagian besar kecelakaan pada balita dapat dicegah melalui pengawasan, lingkungan yang aman, dan kebiasaan hidup yang baik di rumah.&rdquo;</p>
+  </div>
 
-        <li>
-            <strong>Ciptakan lingkungan rumah yang aman</strong>
-            <p>
-                Rapikan benda-benda yang berbahaya, gunakan alas anti licin,
-                pasang pagar pengaman pada tangga, dan pastikan mainan dalam
-                kondisi baik.
-            </p>
-        </li>
+  <div class="tags">
+    <span class="tag">Keamanan Anak</span>
+    <span class="tag">Pencegahan Cedera</span>
+    <span class="tag">Balita</span>
+    <span class="tag">Parenting</span>
+  </div>
 
-        <li>
-            <strong>Dampingi anak yang sedang belajar berjalan</strong>
-            <p>
-                Berikan bantuan dan dukungan saat anak belajar berjalan agar
-                keseimbangannya berkembang dengan baik serta terhindar dari cedera.
-            </p>
-        </li>
-
-        <li>
-            <strong>Ajarkan perilaku aman sejak dini</strong>
-            <p>
-                Biasakan anak memahami aturan sederhana seperti tidak memanjat
-                meja, kursi, atau tempat yang tidak stabil, serta berhati-hati
-                saat berlari di dalam rumah.
-            </p>
-        </li>
-    </ol>
-
-    <h2 class="section-heading">
-        Tips Sederhana untuk Orang Tua
-    </h2>
-
-    <ul class="tips-list">
-        <li><strong>Gunakan alas kaki anti licin</strong> ketika lantai rumah mudah basah.</li>
-
-        <li><strong>Simpan benda berbahaya</strong> di tempat yang tidak dapat dijangkau anak.</li>
-
-        <li><strong>Pastikan pencahayaan rumah cukup</strong> agar anak dapat melihat lingkungan dengan jelas.</li>
-
-        <li><strong>Lakukan pemeriksaan rumah secara berkala</strong> untuk memastikan tidak ada potensi bahaya.</li>
-
-        <li><strong>Jangan meninggalkan balita sendirian</strong> di tempat tidur, sofa, atau meja ganti bayi.</li>
-    </ul>
-
-    <div class="pullquote">
-        <div class="mark"></div>
-        <p>
-            "Sebagian besar kecelakaan pada balita dapat dicegah melalui pengawasan,
-            lingkungan yang aman, dan kebiasaan hidup yang baik di rumah."
-        </p>
-    </div>
-
-    <div class="tags">
-        <span class="tag">Keamanan Anak</span>
-        <span class="tag">Pencegahan Cedera</span>
-        <span class="tag">Balita</span>
-        <span class="tag">Parenting</span>
-    </div>
-
-    <p class="source-note">
-        Edukasi ini disusun sebagai upaya meningkatkan kesadaran orang tua dalam
-        menciptakan lingkungan rumah yang aman serta mencegah kecelakaan jatuh
-        pada balita melalui pengawasan dan pola asuh yang tepat.
-    </p>
+  <p class="source-note">Edukasi ini disusun sebagai upaya meningkatkan kesadaran orang tua dalam menciptakan lingkungan rumah yang aman serta mencegah kecelakaan jatuh pada balita melalui pengawasan dan pola asuh yang tepat.</p>
 
 </article>
 
 <section class="next-strip">
-    <div class="container">
-        <div class="eyebrow">Baca Selanjutnya</div>
-        <a href="/optimalisasiperan">
-            Optimalisasi Peran Orang Tua melalui Edukasi Parenting &rarr;
-        </a>
-    </div>
+  <div class="container">
+    <div class="eyebrow">Baca Selanjutnya</div>
+    <a href="/optimalisasiperan">Optimalisasi Peran Orang Tua melalui Edukasi Parenting &rarr;</a>
+  </div>
 </section>
 
 <footer>
-    <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>
-    Edukasi Parenting &middot; Orang Tua Cerdas, Anak Tumbuh Berkualitas
+  <strong>KKN IDBU 04 Universitas Diponegoro 2026</strong><br>
+  Edukasi Parenting &middot; Orang Tua Cerdas, Anak Tumbuh Berkualitas
 </footer>
+
+</body>
+</html>
